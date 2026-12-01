@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 # ---------- build stage: build a wheel and install it into a venv ----------
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 # Provider SDK extras are opt-in so the default offline image stays small (registry storage is
 # part of the zero-cost budget). Example: --build-arg EXTRAS=openai,gemini,tiktoken
 ARG EXTRAS=""
@@ -21,7 +21,7 @@ RUN --mount=type=secret,id=pipca,required=false \
  && pip install --upgrade "setuptools>=78.1.1"  # CVE-2025-47273 (flagged by Trivy in CI)
 
 # ---------- runtime stage: slim, non-root ----------
-FROM python:3.12-slim AS runtime
+FROM python:3.15-slim AS runtime
 ARG VERSION=0.1.0
 LABEL org.opencontainers.image.title="ResearchRAG" \
       org.opencontainers.image.version="${VERSION}" \
